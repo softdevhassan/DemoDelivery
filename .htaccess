@@ -1,0 +1,48 @@
+Options -Indexes +FollowSymLinks
+DirectoryIndex index.php
+
+# Safety net: never serve internals even if the rewrite rules stop working
+<FilesMatch "^(\.env.*|\.git.*|artisan|composer\.(json|lock)|package\.json|pnpm-lock\.yaml|deploy\.php|phpunit\.xml|.*\.(sh|sql|gz|log|bak|md))$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 "/\.git"
+
+<IfModule LiteSpeed>
+    <FilesMatch "\.(php|phtml)$">
+        SetHandler application/x-lsphp84
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Let SSL certificate checks through
+    RewriteRule ^\.well-known/ - [L]
+
+    # The root front controller handles /index.php itself
+    RewriteRule ^index\.php$ - [L]
+
+    # /public/... must not be reachable directly (the query string is not checked)
+    RewriteCond %{THE_REQUEST} /public[/\s?] [NC]
+    RewriteRule ^ - [R=404,L]
+
+    # No other PHP file is ever run directly (stops a script placed in public/uploads)
+    RewriteRule \.php$ - [R=404,L]
+
+    # Authorization + XSRF headers (same as Laravel's public/.htaccess)
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Work out the sub-folder prefix (empty for a main domain)
+    RewriteCond %{REQUEST_URI}::$1 ^(/.+)/(.*)::\2$
+    RewriteRule ^(.*) - [E=BASE:%1]
+
+    # A real file inside public/ (build, uploads, images, favicon): serve it
+    RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}/public/$1 -f
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Everything else goes to Laravel through the root index.php
+    RewriteRule ^ index.php [L]
+</IfModule>

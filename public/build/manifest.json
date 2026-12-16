@@ -1,0 +1,59 @@
+{
+  "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-latin-400-normal.woff": {
+    "file": "assets/lexend-latin-400-normal-CHypAkT3.woff",
+    "src": "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-latin-400-normal.woff"
+  },
+  "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-latin-400-normal.woff2": {
+    "file": "assets/lexend-latin-400-normal-CwRJVcUA.woff2",
+    "src": "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-latin-400-normal.woff2"
+  },
+  "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-latin-ext-400-normal.woff": {
+    "file": "assets/lexend-latin-ext-400-normal-D9P7pMo-.woff",
+    "src": "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-latin-ext-400-normal.woff"
+  },
+  "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-latin-ext-400-normal.woff2": {
+    "file": "assets/lexend-latin-ext-400-normal-D38JI5AK.woff2",
+    "src": "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-latin-ext-400-normal.woff2"
+  },
+  "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-vietnamese-400-normal.woff": {
+    "file": "assets/lexend-vietnamese-400-normal-mPlHoWg5.woff",
+    "src": "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-vietnamese-400-normal.woff"
+  },
+  "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-vietnamese-400-normal.woff2": {
+    "file": "assets/lexend-vietnamese-400-normal-DoLa7jNB.woff2",
+    "src": "node_modules/.pnpm/@fontsource+lexend@5.3.0/node_modules/@fontsource/lexend/files/lexend-vietnamese-400-normal.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-CUuA4NjD.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/lexend-vietnamese-400-normal-DoLa7jNB.woff2",
+      "assets/lexend-vietnamese-400-normal-mPlHoWg5.woff",
+      "assets/lexend-latin-ext-400-normal-D38JI5AK.woff2",
+      "assets/lexend-latin-ext-400-normal-D9P7pMo-.woff",
+      "assets/lexend-latin-400-normal-CwRJVcUA.woff2",
+      "assets/lexend-latin-400-normal-CHypAkT3.woff",
+      "assets/remixicon-CZw4FkzQ.woff2",
+      "assets/remixicon-S6an_USy.woff"
+    ]
+  },
+  "resources/fonts/remixicon.woff": {
+    "file": "assets/remixicon-S6an_USy.woff",
+    "src": "resources/fonts/remixicon.woff"
+  },
+  "resources/fonts/remixicon.woff2": {
+    "file": "assets/remixicon-CZw4FkzQ.woff2",
+    "src": "resources/fonts/remixicon.woff2"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-B-lrI_uF.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

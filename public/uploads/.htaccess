@@ -1,0 +1,14 @@
+# Deny execution of PHP or script files in uploads
+Options -ExecCGI -Indexes
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phar|pl|py|cgi|sh|bash|asp|aspx|jsp|exe|bat|cmd)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
